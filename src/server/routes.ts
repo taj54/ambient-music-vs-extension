@@ -61,7 +61,17 @@ function serveStaticFile(
   urlPath: string,
   res: ServerResponse
 ): void {
-  const filePath = path.join(extensionPath, urlPath);
+  const mediaRoot = path.resolve(extensionPath, 'media');
+  const requestedPath = urlPath.replace(/^\/media\//, '');
+  const filePath = path.resolve(mediaRoot, requestedPath);
+
+  if (filePath !== mediaRoot && !filePath.startsWith(mediaRoot + path.sep)) {
+    logger.debug(`Blocked path traversal attempt: ${urlPath} -> ${filePath}`);
+    res.writeHead(403);
+    res.end('Forbidden');
+    return;
+  }
+
   const ext = path.extname(filePath);
   const contentType = getMimeType(ext);
 
