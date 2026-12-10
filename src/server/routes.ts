@@ -65,26 +65,47 @@ function serveStaticFile(
   const requestedPath = urlPath.replace(/^\/media\//, '');
   const filePath = path.resolve(mediaRoot, requestedPath);
 
-  if (filePath !== mediaRoot && !filePath.startsWith(mediaRoot + path.sep)) {
-    logger.debug(`Blocked path traversal attempt: ${urlPath} -> ${filePath}`);
-    res.writeHead(403);
-    res.end('Forbidden');
-    return;
-  }
-
-  const ext = path.extname(filePath);
-  const contentType = getMimeType(ext);
-
-  fs.readFile(filePath, (err, content) => {
-    if (err) {
-      logger.debug(`Error serving static file: ${filePath}, ${err.message}`);
-      res.writeHead(404);
-      res.end('Not Found');
+  fs.realpath(mediaRoot, (rootErr, realMediaRoot) => {
+    if (rootErr) {
+      logger.debug(`Error resolving media root: ${mediaRoot}, ${rootErr.message}`);
+      res.writeHead(500);
+      res.end('Internal Server Error');
       return;
     }
 
-    res.writeHead(200, { 'Content-Type': contentType });
-    res.end(content);
-    logger.debug(`Served static file: ${filePath}`);
+    fs.realpath(filePath, (pathErr, realFilePath) => {
+      if (pathErr) {
+        logger.debug(`Error resolving static file path: ${filePath}, ${pathErr.message}`);
+        res.writeHead(404);
+        res.end('Not Found');
+        return;
+      }
+
+      if (
+        realFilePath !== realMediaRoot &&
+        !realFilePath.startsWith(realMediaRoot + path.sep)
+      ) {
+        logger.debug(`Blocked path traversal attempt: ${urlPath} -> ${realFilePath}`);
+        res.writeHead(403);
+        res.end('Forbidden');
+        return;
+      }
+
+      const ext = path.extname(realFilePath);
+      const contentType = getMimeType(ext);
+
+      fs.readFile(realFilePath, (err, content) => {
+        if (err) {
+          logger.debug(`Error serving static file: ${realFilePath}, ${err.message}`);
+          res.writeHead(404);
+          res.end('Not Found');
+          return;
+        }
+
+        res.writeHead(200, { 'Content-Type': contentType });
+        res.end(content);
+        logger.debug(`Served static file: ${realFilePath}`);
+      });
+    });
   });
 }
