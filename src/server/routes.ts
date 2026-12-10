@@ -63,7 +63,20 @@ function serveStaticFile(
 ): void {
   const mediaRoot = path.resolve(extensionPath, 'media');
   const requestedPath = urlPath.replace(/^\/media\//, '');
-  const filePath = path.resolve(mediaRoot, requestedPath);
+  const normalizedRequestedPath = requestedPath.replace(/\\/g, '/');
+
+  if (
+    !normalizedRequestedPath ||
+    path.isAbsolute(normalizedRequestedPath) ||
+    normalizedRequestedPath.split('/').includes('..')
+  ) {
+    logger.debug(`Blocked invalid static file path: ${urlPath}`);
+    res.writeHead(403);
+    res.end('Forbidden');
+    return;
+  }
+
+  const filePath = path.resolve(mediaRoot, normalizedRequestedPath);
 
   fs.realpath(mediaRoot, (rootErr, realMediaRoot) => {
     if (rootErr) {
