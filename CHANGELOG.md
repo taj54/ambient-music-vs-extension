@@ -4,6 +4,38 @@ All notable changes for each version of the Ambient Music extension.
 
 ---
 
+## v2.4.1 2026-12-11
+
+### Changed
+
+- Merge pull request #66 from taj54/dependabot/npm_and_yarn/ws-8.23.1
+- Merge pull request #65 from taj54/dependabot/npm_and_yarn/dev-dependencies-810c368e79
+- Merge pull request #63 from taj54/renovate/pnpm-12.x
+- Merge pull request #64 from taj54/renovate/taj54-universal-version-bump-1.x
+- bump ws from 8.23.0 to 8.23.1
+- bump glob
+- Update Dependabot configuration for npm and GitHub Actions
+- update taj54/universal-version-bump action to v1.7.2
+- //github.com/taj54/ambient-music-vs-extension
+- update pnpm to v12.29.0
+- Merge pull request #62 from taj54/alert-autofix-3
+- Potential fix for pull request finding 'CodeQL / Uncontrolled data used in path expression'
+- Uncontrolled data used in path expression
+- Merge pull request #58 from taj54/renovate/pnpm-12.x
+- update pnpm to v12.28.0
+- Merge pull request #57 from taj54/alert-autofix-3
+- Uncontrolled data used in path expression
+- Merge pull request #55 from taj54/renovate/pnpm-12.x
+- update pnpm to v12.26.0
+- Merge pull request #54 from taj54/renovate/pnpm-12.x
+- update pnpm to v12.25.1
+- Merge pull request #51 from taj54/renovate/taj54-universal-version-bump-1.x
+- update taj54/universal-version-bump action to v1.7.0
+
+### Fixed
+
+- improve tag and release logic in tag-after-merge.yml
+
 ## v2.4.0 2026-11-27
 
 ### Changed
