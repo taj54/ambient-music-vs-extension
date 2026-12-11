@@ -137,7 +137,7 @@
     "@types/mocha": "^10.0.10",
     "@types/node": "^26.6.12",
     "@types/sinon": "^22.0.2",
-    "@types/vscode": "^1.146.0",
+    "@types/vscode": "^1.150.0",
     "@types/ws": "^8.18.2",
     "@vscode/test-electron": "^3.1.0",
     "@vscode/vsce": "3.3.0",
