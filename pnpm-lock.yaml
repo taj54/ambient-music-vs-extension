@@ -196,7 +196,7 @@ importers:
     dependencies:
       ws:
         specifier: 8.23.4
-        version: 8.23.4(bufferutil@4.3.0)(utf-8-validate@6.1.0)
+        version: 8.23.4(bufferutil@4.3.0)(utf-8-validate@6.2.0)
     devDependencies:
       '@types/chai':
         specifier: ^5.2.3
@@ -245,8 +245,8 @@ importers:
         specifier: 4.3.0
         version: 4.3.0
       utf-8-validate:
-        specifier: 6.1.0
-        version: 6.1.0
+        specifier: 6.2.0
+        version: 6.2.0
 
 packages:
 
@@ -1676,8 +1676,8 @@ packages:
   url-join@4.0.1:
     resolution: {integrity: sha512-jk1+QP6ZJqyOiuEI9AEWQfju/nB2Pw466kbA0LEZljHwKeMgd9WrAEgEGxjPDD2+TNbbb37rTyhEfrCXfuKXnA==}
 
-  utf-8-validate@6.1.0:
-    resolution: {integrity: sha512-+VqK0s7hdUuvL95ExzfqCqvsuA2A+3KzNYibPeeDnGU9L5onk8CY5/H30kCHLpVMzEh6HV9Dv8uw+E+Mz4X/dA==}
+  utf-8-validate@6.2.0:
+    resolution: {integrity: sha512-WI6bG1zJ6gWlrlOphGs+QMeMBC84/WxVkgpn0nVtEchpgBj7SR63zqZ8dA/W+sDtAky+ID0aQYkAqo4oisoMMg==}
     engines: {node: '>=6.14.2'}
 
   util-deprecate@1.0.2:
@@ -3003,7 +3003,7 @@ snapshots:
 
   url-join@4.0.1: {}
 
-  utf-8-validate@6.1.0:
+  utf-8-validate@6.2.0:
     dependencies:
       node-gyp-build: 4.8.4
     optional: true
@@ -3016,10 +3016,10 @@ snapshots:
 
   workerpool@10.0.3: {}
 
-  ws@8.23.4(bufferutil@4.3.0)(utf-8-validate@6.1.0):
+  ws@8.23.4(bufferutil@4.3.0)(utf-8-validate@6.2.0):
     optionalDependencies:
       bufferutil: 4.3.0
-      utf-8-validate: 6.1.0
+      utf-8-validate: 6.2.0
 
   wsl-utils@1.0.1:
     dependencies:
